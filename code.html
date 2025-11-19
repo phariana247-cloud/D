@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Davstore's 5 Days Robux</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; margin: 0; padding: 0; background-color: #000000; color: #ffffff; }
+        header { background: linear-gradient(135deg, #000000, #111111); color: white; text-align: center; padding: 3rem 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.8); }
+        header h1 { margin: 0; font-size: 2.5rem; text-shadow: 0 0 10px #ffffff; }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem; text-align: center; }
+        .product { background: linear-gradient(135deg, #111111, #222222); border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.5); width: 100%; max-width: 400px; margin: 0 auto; padding: 2rem; transition: transform 0.3s; }
+        .product:hover { transform: translateY(-5px); }
+        .product img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
+        .product h3 { margin: 1rem 0; color: #ffffff; }
+        .product p { margin: 0.5rem 0; color: #cccccc; }
+        .price { font-size: 1.2rem; font-weight: bold; color: #00bfff; }
+        .quantity { margin: 1rem 0; }
+        .quantity input { width: 80%; padding: 0.5rem; border: 1px solid #333; border-radius: 4px; text-align: center; background: #222222; color: #ffffff; }
+        .btn { background: linear-gradient(135deg, #00bfff, #0080ff); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; font-weight: bold; transition: background 0.3s; }
+        .btn:hover { background: linear-gradient(135deg, #0080ff, #0059b3); box-shadow: 0 0 10px #00bfff; }
+        form { background: linear-gradient(135deg, #111111, #222222); padding: 2rem; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.5); max-width: 600px; margin: 2rem auto; }
+        form label { display: block; margin: 0.5rem 0 0.2rem; color: #ffffff; }
+        form input, form select, form textarea { width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid #333; border-radius: 6px; background: #222222; color: #ffffff; }
+        form input::placeholder, form textarea::placeholder { color: #cccccc; }
+        footer { text-align: center; padding: 1rem; background: linear-gradient(135deg, #000000, #111111); color: #cccccc; box-shadow: 0 -4px 20px rgba(0,0,0,0.8); }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Davstore's 5 Days Robux</h1>
+    </header>
+    
+    <div class="container">
+        <h2 style="color: #ffffff;">Our Product</h2>
+        <div class="product" id="robux-product">
+            <img src="https://source.unsplash.com/300x200/?robux,roblox" alt="Robux">
+            <h3>5 Days Robux</h3>
+            <p>Get Robux for 5 days of premium access. Rp.200 per Robux. Minimum purchase: 25 Robux.</p>
+            <div class="quantity">
+                <label for="robux-quantity">Quantity (25-5000):</label>
+                <input type="number" id="robux-quantity" min="25" max="5000" value="25" onchange="updatePrice()">
+            </div>
+            <p class="price" id="robux-price">Rp.5,000</p>
+            <button class="btn" onclick="buyRobux()">Buy Now</button>
+        </div>
+        
+        <h2 style="color: #ffffff;">Submit Your Purchase Request</h2>
+        <form id="purchaseForm" action="https://formspree.io/f/your-form-id" method="POST">
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            
+            <label for="displayname">Display Name (optional):</label>
+            <input type="text" id="displayname" name="displayname">
+            
+            <label for="whatsapp">Whatsapp Number (optional):</label>
+            <input type="text" id="whatsapp" name="whatsapp">
+            
+            <label for="email">Your Email:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <input type="hidden" id="product" name="product" value="5 Days Robux">
+            
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" name="quantity" min="25" required>
+            
+            <label for="message">Additional Notes (e.g., payment method):</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+            
+            <button type="submit" class="btn">Submit Request</button>
+        </form>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Davstore's 5 Days Robux. All rights reserved. Contact us for support.</p>
+    </footer>
+    
+    <script>
+        function updatePrice() {
+            const quantity = document.getElementById('robux-quantity').value;
+            const price = quantity * 200;
+            document.getElementById('robux-price').textContent = 'Rp.' + price.toLocaleString();
+        }
+        
+        function buyRobux() {
+            const quantity = document.getElementById('robux-quantity').value;
+            document.getElementById('quantity').value = quantity;
+            document.querySelector('form').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Form validation
+        document.getElementById('purchaseForm').addEventListener('submit', function(event) {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            if (quantity < 25) {
+                alert('Quantity cannot be lower than 25. Please adjust and try again.');
+                event.preventDefault(); // Stop form submission
+                return false;
+            }
+        });
+        
+        // Initialize price on load
+        updatePrice();
+    </script>
+</body>
+</html>
